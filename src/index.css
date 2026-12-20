@@ -1,0 +1,137 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+@import 'tailwindcss';
+
+/* Self-hosted web fonts (latin subset, variable weight): same-origin, no third-party stylesheet in front of the first paint. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+/* Metric-matched fallbacks: text laid out before a web font arrives takes the same space, so the swap does not move anything. */
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial');
+  size-adjust: 105.96%;
+  ascent-override: 93.62%;
+  descent-override: 29.26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial');
+  size-adjust: 111.63%;
+  ascent-override: 88.15%;
+  descent-override: 26.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono');
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: 'DM Sans', 'DM Sans Fallback', ui-sans-serif, sans-serif;
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', Menlo, ui-monospace, monospace;
+
+  --color-ink: #f0f4fc;
+  --color-ink-2: #d8e6f5;
+  --color-muted: #b8cce0;
+  --color-subtle: #7a93ae;
+  --color-surface: #111f36;
+  --color-surface-raised: #162540;
+  --color-accent: #5aaff5;
+  --color-accent-hover: #8fcdff;
+  --color-success: #6fcf97;
+  --color-danger: #e05c6a;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-raised: rgb(255 255 255 / 0.14);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-caret: caret 1.1s steps(1) infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes caret {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: #0a1628;
+  background-image: linear-gradient(160deg, #0a1628 0%, #0d1d35 55%, #0f2440 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: rgb(90 175 245 / 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
